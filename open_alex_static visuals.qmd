@@ -7,13 +7,12 @@ editor: visual
 Sunburst chart August 17, 2026 modified after using a new dataset that merged from open alex, downloaded August 7, 2026
 
 create tables with this information
+
 ```{r}
 library(readr)
 library(tidyverse)
 alex_doi_new1 <- read_csv("output_data/alex_doi_new1.csv")
 ```
-
-
 
 ```{r}
 library(DT)
@@ -43,7 +42,9 @@ datatable(
 )
 
 ```
+
 clean up the names of domain, field, subfield
+
 ```{r}
 # Summary table grouped by the unique DOI
 domain_summary <- alex_doi_new1 %>%
@@ -93,6 +94,7 @@ print(grid_counts)
 ```
 
 # attempt a dendogram
+
 ```{r}
 # Libraries
 library(ggraph)
@@ -102,7 +104,6 @@ theme_set(theme_void())
 
 
 ```
-
 
 ```{r}
 # Plotly Sunburst visual
@@ -156,6 +157,7 @@ table(alex_doi_new1$Domain)
 ```
 
 make a publishable table asked google ai with generic code august 20, 2026
+
 ```{r}
 library(gtsummary)
 library(gt)
@@ -224,8 +226,6 @@ domain_freq_table
 gtsave(domain_freq_table, filename = "visual_output/domain_freq_table.docx")
 ```
 
-
-
 ```{r}
 sunburst_data <- alex_doi_new1 %>%
   filter(!is.na(Domain), 
@@ -268,9 +268,8 @@ plot_ly(
 )
 ```
 
+working on a table with more fine grained analysis Using Claude.ai Sonnet 5 Medium on August 18 to make the tree visual but will not be using it for the final paper
 
-working on a table with more fine grained analysis
-Using Claude.ai Sonnet 5 Medium on August 18 to make the tree visual but will not be using it for the final paper
 ```{r}
 # install.packages(c("igraph", "ggraph"))
 library(igraph)
@@ -362,6 +361,7 @@ ggraph(g, layout = "tree") +
 ```
 
 Tidy table
+
 ```{r}
 library(dplyr)
 library(tidyr)
@@ -401,19 +401,21 @@ domain_overview <- alex_doi_new1 %>%
 
 print(domain_overview, width = Inf)
 ```
+
 more easily rendered table
+
 ```{r}
- datatable(domain_overview, options = list(
-    columnDefs = list(list(targets = c(2, 4), render = JS(
-      "function(data, type, row) { return type === 'display' && data.length > 60 ? data.substr(0, 57) + '...' : data; }"
-    )))
-  ))
+ # datatable(domain_overview, options = list(
+ #    columnDefs = list(list(targets = c(2, 4), render = JS(
+ #      "function(data, type, row) { return type === 'display' && data.length > 60 ? data.substr(0, 57) + '...' : data; }"
+ #    )))
+ #  ))
 
 
 ```
 
-Tree Map
-I just asked treemap in R to Google and google ai generated some generic options using cars data 8/18 
+Tree Map I just asked treemap in R to Google and google ai generated some generic options using cars data 8/18
+
 ```{r}
 # Plot the treemap
 library(treemap)
@@ -427,9 +429,8 @@ treemap(sunburst_table,
 )
 ```
 
+do this with domain and field looked up how to add numbers for top field on 8/31 using Google AI
 
-do this with domain and field
-looked up how to add numbers for top field on 8/31 using Google AI
 ```{r}
 library(dplyr)
 library(treemapify)
@@ -456,7 +457,6 @@ field_table <- field_table %>%
   ungroup() # sent request in Claude to ask how to remove the comma Sonnet 5 Medium on 9/14/2026
 ```
 
-
 ```{r}
 # field_table <- field_table %>%
 #   group_by(Domain) %>%
@@ -471,13 +471,14 @@ field_table <- field_table %>%
 #   ungroup()
 ```
 
-look at https://journal.r-project.org/articles/RJ-2023-071/
-Read the Google AI summary on okabe ito 
+look at https://journal.r-project.org/articles/RJ-2023-071/ Read the Google AI summary on okabe ito
+
 ```{r}
 okabe_ito <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2") 
 
 library(showtext)
-font_add(family = "Arial", regular = "Arial.ttf") 
+font_add(family = "Arial", regular = "Arial.ttf")
+showtext_auto()
 
 ggplot(field_table, aes(area = doi_count, fill = Domain, label = label_text, subgroup = Domain)) +
   geom_treemap() +
@@ -485,16 +486,15 @@ ggplot(field_table, aes(area = doi_count, fill = Domain, label = label_text, sub
                      family = "Arial", min.size =5) +
   geom_treemap_subgroup_border(colour = "darkgrey", size = 0.5) +
   scale_fill_manual(values = okabe_ito) +
-  labs(title = "Distribution of Publications by Domain and Field") +
-  # theme_minimal(base_family = "Arial")
-theme(
-  plot.title = element_text(family = "Arial", size = 14, face = "bold"),
-  text = element_text(family = "Arial")
- )
+  labs(title = "Distribution of Publications by Domain and Field") 
+# theme(
+#   plot.title = element_text(family = "Arial", size = 14, face = "bold"),
+#   text = element_text(family = "Arial")
+#  )
 ```
 
-Reading google ai mode on generic query on August 18, 2026 query for treemap in R.
-code updated with a prompt to claude ai sonnet 5 for prompts on web accessible colors and min.size on August 31, 2026.
+Reading google ai mode on generic query on August 18, 2026 query for treemap in R. code updated with a prompt to claude ai sonnet 5 for prompts on web accessible colors and min.size on August 31, 2026.
+
 ```{r}
 # 1. Install and load packages
 # install.packages(c("showtext", "sysfonts"))
@@ -531,6 +531,7 @@ ggplot(sunburst_table, aes(area = doi_count, fill = Domain, label = Subfield, su
 ```
 
 adding a helping column per conversation with claude 8/31/26
+
 ```{r}
 library(dplyr)
 
@@ -594,10 +595,12 @@ sunburst_table %>%
   select(Domain, Subfield, doi_count, pct_of_domain, pct_of_total)
 ```
 
-################################################################################
+################################################################################ 
+
 # saturation of the papers by open alex existing domains
-All four domains
-## within each domain, count the fields
+
+All four domains \## within each domain, count the fields
+
 ```{r}
 library(usethis)
 library(openalexR)
@@ -617,16 +620,10 @@ paper_data <- oa_fetch(
   verbose = TRUE
 )
 ```
-Google search on api key for OpenAlex to get field data on 8/24/2026 I got back
-"4. Example: openalexR (R Package)If you are developing in R, you can add your key to your .Rprofile or .Renviron file using openalexR.apikey = "YOUR_API_KEY", then restrict your data frames using the select configuration:rlibrary(openalexR)
 
-oa_fetch(
-  entity = "works",
-  search = "machine learning",
-  options = oa_options(select = c("id", "display_name", "authorships"))
-)
-Use code with caution.If you need a breakdown of what fields are available for a particular endpoint, let me know which entity type (e.g., Works, Authors, Institutions, or Sources) you are targeting!"
-additional prompt - how do I write the API code in R? In the API The Domains endpoint is at api.openalex.org/domains. Fetch a single domain by ID — /domains/1 — or a list; with only four domains, one unfiltered request returns them all. You can still filter, search, sort, group, and page over them. You can filter and group domains by fields.id, and by works_count, cited_by_count, id, and display_name, all of which also sort. Full-text matching uses the search parameter (the older display_name.search filter is deprecated). To find works in a domain, use the Works endpoint: filter=primary_topic.domain.id:1 (primary only) or filter=topics.domain.id:1 (any assigned topic). For the full list of endpoints see the endpoints index.
+Google search on api key for OpenAlex to get field data on 8/24/2026 I got back "4. Example: openalexR (R Package)If you are developing in R, you can add your key to your .Rprofile or .Renviron file using openalexR.apikey = "YOUR_API_KEY", then restrict your data frames using the select configuration:rlibrary(openalexR)
+
+oa_fetch( entity = "works", search = "machine learning", options = oa_options(select = c("id", "display_name", "authorships")) ) Use code with caution.If you need a breakdown of what fields are available for a particular endpoint, let me know which entity type (e.g., Works, Authors, Institutions, or Sources) you are targeting!" additional prompt - how do I write the API code in R? In the API The Domains endpoint is at api.openalex.org/domains. Fetch a single domain by ID — /domains/1 — or a list; with only four domains, one unfiltered request returns them all. You can still filter, search, sort, group, and page over them. You can filter and group domains by fields.id, and by works_count, cited_by_count, id, and display_name, all of which also sort. Full-text matching uses the search parameter (the older display_name.search filter is deprecated). To find works in a domain, use the Works endpoint: filter=primary_topic.domain.id:1 (primary only) or filter=topics.domain.id:1 (any assigned topic). For the full list of endpoints see the endpoints index.
 
 ```{r}
 # library(httr2)
@@ -659,27 +656,19 @@ additional prompt - how do I write the API code in R? In the API The Domains end
 # # 6. Sanity check validation counter
 # cat("\nTotal rows successfully processed:", nrow(mapped_fields), "\n")
 ```
+
 failed to work
 
 documentation from OpenAlex as of August 11, 2026
 
-Signal	# groups	Familiarity	Fit to custom areas
-SDGs	17	High	Low
-Domains	4	High	Low
-Fields	26	High	Low
-Subfields	252	High	Medium
-Topics	4,516	Low	Medium-high
+Signal \# groups Familiarity Fit to custom areas SDGs 17 High Low Domains 4 High Low Fields 26 High Low Subfields 252 High Medium Topics 4,516 Low Medium-high
 
 ```{r}
 summary(alex_doi_new1)
 ```
-We have coverage in all domains and fields. and 210 out of 252 subfields in OpenAlex.
-Find which ones are the missing subfields 
-claude.ai prompt for Sonnet 5 Medium on Aug. 24, 2026 - I asked create a API pull in OpenAlex using R to get subfields data. there are 252 subfields I want to know what their fields are. In the API
-The Subfields endpoint is at `api.openalex.org/subfields`. Fetch a single subfield by ID — `/subfields/2718` — or a list, and [filter](https://help.openalex.org/api/filtering/), [search](https://help.openalex.org/api/searching/), [sort](https://help.openalex.org/api/sorting/), [group](https://help.openalex.org/api/grouping/), and [page](https://help.openalex.org/api/paging/) over it.
-You can filter and group subfields by their place in the hierarchy — `domain.id`, `field.id`, and `topics.id` — and by `works_count`, `cited_by_count`, `id`, and `display_name`, all of which also sort. Full-text matching uses the `search`[ parameter](https://help.openalex.org/api/searching/) (the older `display_name.search` filter is deprecated). To find works in a subfield, use the [Works](https://help.openalex.org/data/works/) endpoint: `filter=primary_topic.subfield.id:2718` (primary only) or `filter=topics.subfield.id:2718` (any assigned topic). For the full list of endpoints see the [endpoints index](https://help.openalex.org/api/endpoints/).
-Last updated August 11, 2026 (this was from the openalex website)
-response code
+
+We have coverage in all domains and fields. and 210 out of 252 subfields in OpenAlex. Find which ones are the missing subfields claude.ai prompt for Sonnet 5 Medium on Aug. 24, 2026 - I asked create a API pull in OpenAlex using R to get subfields data. there are 252 subfields I want to know what their fields are. In the API The Subfields endpoint is at `api.openalex.org/subfields`. Fetch a single subfield by ID — `/subfields/2718` — or a list, and [filter](https://help.openalex.org/api/filtering/), [search](https://help.openalex.org/api/searching/), [sort](https://help.openalex.org/api/sorting/), [group](https://help.openalex.org/api/grouping/), and [page](https://help.openalex.org/api/paging/) over it. You can filter and group subfields by their place in the hierarchy — `domain.id`, `field.id`, and `topics.id` — and by `works_count`, `cited_by_count`, `id`, and `display_name`, all of which also sort. Full-text matching uses the `search`[parameter](https://help.openalex.org/api/searching/) (the older `display_name.search` filter is deprecated). To find works in a subfield, use the [Works](https://help.openalex.org/data/works/) endpoint: `filter=primary_topic.subfield.id:2718` (primary only) or `filter=topics.subfield.id:2718` (any assigned topic). For the full list of endpoints see the [endpoints index](https://help.openalex.org/api/endpoints/). Last updated August 11, 2026 (this was from the openalex website) response code
+
 ```{r}
 library(httr2)
 library(dplyr)
@@ -743,20 +732,17 @@ subfields_df <- subfields_df %>%
 
 print(subfields_df, n = 20)
 ```
+
 from Claude - A few notes:
 
-mailto parameter: swap in a real email address. It's optional but puts you in OpenAlex's "polite pool," which gets faster/more consistent response times and is the recommended practice per their docs.
-per_page = 200 is the API max, and cursor-based paging (cursor = "*" then following meta$next_cursor) is required for list endpoints beyond the first page — offset-based paging caps out and isn't reliable for full-dataset pulls.
-The %||% (null-coalescing) operator comes from purrr/rlang — handles any subfield missing a works_count/cited_by_count gracefully instead of erroring.
-This gives you exactly the field ↔ subfield ↔ domain mapping table you asked about — subfields_df %>% count(domain_name, field_name) will show you how many subfields sit under each field.
+mailto parameter: swap in a real email address. It's optional but puts you in OpenAlex's "polite pool," which gets faster/more consistent response times and is the recommended practice per their docs. per_page = 200 is the API max, and cursor-based paging (cursor = "\*" then following meta\$next_cursor) is required for list endpoints beyond the first page — offset-based paging caps out and isn't reliable for full-dataset pulls. The %\|\|% (null-coalescing) operator comes from purrr/rlang — handles any subfield missing a works_count/cited_by_count gracefully instead of erroring. This gives you exactly the field ↔ subfield ↔ domain mapping table you asked about — subfields_df %\>% count(domain_name, field_name) will show you how many subfields sit under each field.
 
 Since this maps directly onto the domain/field/subfield hierarchy already in alex_doi_new1, do you want to:
 
-Save this as a lookup CSV to join against your existing data (e.g. to double check your works CSV's Domain/Field/Subfield assignments are internally consistent with OpenAlex's canonical hierarchy), or
-Use it to build controlled dropdown choices (field_choices, subfield_choices) in the Shiny app instead of deriving them from whatever appears in your data?
-
+Save this as a lookup CSV to join against your existing data (e.g. to double check your works CSV's Domain/Field/Subfield assignments are internally consistent with OpenAlex's canonical hierarchy), or Use it to build controlled dropdown choices (field_choices, subfield_choices) in the Shiny app instead of deriving them from whatever appears in your data?
 
 # modified code
+
 ```{r}
 library(httr2)
 library(dplyr)
@@ -820,6 +806,7 @@ subfields_df <- subfields_df %>%
 
 print(subfields_df, n = 20)
 ```
+
 Google ai prompt. dataframe A and dataframe b compare the different responses in the same columns (column names are slightly different) in R (8/24/2026)
 
 ```{r}
@@ -843,25 +830,24 @@ subfields_df_B <- alex_doi_new1$Subfield
 unshown_subfields <- setdiff(subfields_df_A, subfields_df_B)
 ```
 
-Google ai prompt "can you compare two variables in two different datasets" on 8/24/2026
-response 
-<!-- # Extract the two categorical variables -->
-<!-- cat_A <- df_A$var1 -->
-<!-- cat_B <- df_B$var2 -->
+Google ai prompt "can you compare two variables in two different datasets" on 8/24/2026 response <!-- # Extract the two categorical variables --> <!-- cat_A <- df_A$var1 --> <!-- cat_B <- df_B$var2 -->
 
 <!-- # Calculate percentage of exact matches (ignoring NAs) -->
+
 <!-- mean(cat_A == cat_B, na.rm = TRUE) -->
 
 <!-- # View a breakdown of mismatches using a cross-tabulation -->
+
 <!-- table(cat_A, cat_B, useNA = "ifany") -->
 
 look at subfields_df for unshown fields
+
 ```{r}
 unknown_fields <- subfields_df |> 
   filter(Subfield %in% unshown_subfields)
 
-
-summary(unknown_fields)
+# 
+# summary(unknown_fields)
 library(treemapify)
 library(ggplot2)
 
@@ -895,8 +881,6 @@ reactable(
 )
 ```
 
-
-
 ```{r}
 sunburst_table2 <- alex_doi_new1 %>%
   filter(!is.na(doi)) %>%
@@ -922,11 +906,13 @@ ggplot(sunburst_table2, aes(area = doi_count, fill = Domain, label = Field, subg
 
 # read https://stackoverflow.com/questions/76186672/how-to-change-colors-on-treemap
 ```
+
 countries represented
+
 ```{r}
 # alex_doi_new_wide
 DATE_MIN   <- as.Date("2016-03-15")
-DATE_MAX   <- as.Date("2026-03-16")
+DATE_MAX   <- as.Date("2026-03-15")
 EXCL_DOI   <- "10.1038/sdata.2016.18"
 
 code_col <- intersect(c("code", "iso2", "iso2c", "country_code"), names(country_dict))
@@ -958,8 +944,6 @@ df_long <- alex_doi_new_wide %>%
 
 ```
 
-
-
 ```{r}
 summary_full <- df_long %>%
   group_by(publication_year, country_code, country_name) %>%
@@ -973,6 +957,7 @@ all_countries <- sort(unique(summary_full$country_name))
 ```
 
 simple addition
+
 ```{r}
 countries_doi_count <- df_long  %>%
   group_by(country_name) %>%
@@ -980,8 +965,6 @@ countries_doi_count <- df_long  %>%
 
 
 ```
-
-
 
 ```{r}
 df_long |>
@@ -1002,6 +985,7 @@ more_common_countries <- countries_doi_count %>%
 ```
 
 analysis using only the top 100 countries
+
 ```{r}
 more_common_countries_list <- more_common_countries$country_name
 
@@ -1058,7 +1042,6 @@ gtsave(most_active_countries_table, filename = "visual_output/most_active_countr
 
 ```
 
-
 ```{r}
 most_active_countries_list <- most_active_countries$country_name
 
@@ -1075,9 +1058,30 @@ test1_countries |>
   )
 ```
 
-### journal hierarchy ###
-downloaded from https://www.scimagojr.com/journalrank.php
-first downloaded april 23, 2026
+```{r}
+# Overall statistics for the top 10 countries
+top10_summary <- test1_countries %>%
+  summarise(
+    total_records = n(),
+    countries = n_distinct(country_name),
+    globally_unique_dois = n_distinct(doi_clean)
+  )
+
+# Sum of country-level DOI counts
+top10_country_counts <- countries_doi_count %>%
+  filter(country_name %in% most_active_countries_list) %>%
+  summarise(
+    country_level_doi_counts = sum(unique_items)
+  )
+
+top10_summary
+top10_country_counts
+```
+
+### journal hierarchy
+
+downloaded from https://www.scimagojr.com/journalrank.php first downloaded april 23, 2026
+
 ```{r}
 #### SECTION with JOURNAL PRESTIGE ####
 # read in Scimagojr data
@@ -1104,7 +1108,6 @@ scimagojr_trim <- scimagojr %>%
 
 
 ```
-
 
 ```{r}
 library(stringr)
@@ -1161,46 +1164,18 @@ journal_counts
 
 Question to Claude Sonnet 5 - when i have a data frame ... I want to show a tree map using SJR best Quartile and Domain
 
-original code 
-library(dplyr)
-library(treemapify)
-library(ggplot2)
+original code library(dplyr) library(treemapify) library(ggplot2)
 
 # 1. Join domain back in from alex_doi_new1 (which has it, post-merge)
-alex_doi_new_journal <- alex_doi_new_journal %>%
-  left_join(
-    alex_doi_new1 %>% distinct(doi_clean, domain),
-    by = "doi_clean"
-  )# 2. Summarize: count of works by Domain x SJR Best Quartile
-treemap_data <- alex_doi_new_journal %>%
-  filter(!is.na(domain)) %>%
-  mutate(
-    sjr_quartile = if_else(is.na(`SJR Best Quartile`) | `SJR Best Quartile` == "",
-                            "Unranked", `SJR Best Quartile`)
-  ) %>%
-  group_by(domain, sjr_quartile) %>%
-  summarise(n_docs = n_distinct(doi_clean), .groups = "drop")
+
+alex_doi_new_journal \<- alex_doi_new_journal %\>% left_join( alex_doi_new1 %\>% distinct(doi_clean, domain), by = "doi_clean" )# 2. Summarize: count of works by Domain x SJR Best Quartile treemap_data \<- alex_doi_new_journal %\>% filter(!is.na(domain)) %\>% mutate( sjr_quartile = if_else(is.na(`SJR Best Quartile`) \| `SJR Best Quartile` == "", "Unranked", `SJR Best Quartile`) ) %\>% group_by(domain, sjr_quartile) %\>% summarise(n_docs = n_distinct(doi_clean), .groups = "drop")
 
 # 3. Treemap: rectangle size = doc count, grouped/bordered by Domain, colored by quartile
-ggplot(treemap_data, aes(area = n_docs, fill = sjr_quartile,
-                          label = sjr_quartile, subgroup = domain)) +
-  geom_treemap() +
-  geom_treemap_subgroup_border(colour = "white", size = 3) +
-  geom_treemap_subgroup_text(place = "topleft", grow = FALSE,
-                              alpha = 0.7, colour = "black",
-                              fontface = "italic", size = 11) +
-  geom_treemap_text(colour = "white", place = "center",
-                     grow = FALSE, size = 10, reflow = TRUE) +
-  scale_fill_manual(values = c(
-    "Q1" = "#2c7fb8", "Q2" = "#41b6c4", "Q3" = "#a1dab4",
-    "Q4" = "#ffffcc", "Unranked" = "grey70"
-  )) +
-  labs(title = "Documents by Domain and SJR Best Quartile",
-       fill = "SJR Quartile") +
-  theme(legend.position = "bottom")
 
+ggplot(treemap_data, aes(area = n_docs, fill = sjr_quartile, label = sjr_quartile, subgroup = domain)) + geom_treemap() + geom_treemap_subgroup_border(colour = "white", size = 3) + geom_treemap_subgroup_text(place = "topleft", grow = FALSE, alpha = 0.7, colour = "black", fontface = "italic", size = 11) + geom_treemap_text(colour = "white", place = "center", grow = FALSE, size = 10, reflow = TRUE) + scale_fill_manual(values = c( "Q1" = "#2c7fb8", "Q2" = "#41b6c4", "Q3" = "#a1dab4", "Q4" = "#ffffcc", "Unranked" = "grey70" )) + labs(title = "Documents by Domain and SJR Best Quartile", fill = "SJR Quartile") + theme(legend.position = "bottom")
 
 Modified code
+
 ```{r}
 library(dplyr)
 library(treemapify)
@@ -1234,21 +1209,11 @@ ggplot(treemap_data, aes(area = n_docs, fill = sjr_quartile,
        fill = "SJR Quartile") +
   theme(legend.position = "bottom")
 ```
-What is a tabular way to represent this data?
-response 
-library(janitor)
 
-alex_doi_new_journal %>%
-  filter(!is.na(domain)) %>%
-  mutate(sjr_quartile = if_else(is.na(`SJR Best Quartile`) | `SJR Best Quartile` == "",
-                                 "Unranked", `SJR Best Quartile`)) %>%
-  distinct(doi_clean, domain, sjr_quartile) %>%
-  tabyl(domain, sjr_quartile) %>%
-  adorn_totals(c("row", "col")) %>%
-  adorn_percentages("row") %>%
-  adorn_pct_formatting(digits = 1) %>%
-  adorn_ns()   # shows "45.2% (120)" — percentage with raw count in parens
-  
+What is a tabular way to represent this data? response library(janitor)
+
+alex_doi_new_journal %\>% filter(!is.na(domain)) %\>% mutate(sjr_quartile = if_else(is.na(`SJR Best Quartile`) \| `SJR Best Quartile` == "", "Unranked", `SJR Best Quartile`)) %\>% distinct(doi_clean, domain, sjr_quartile) %\>% tabyl(domain, sjr_quartile) %\>% adorn_totals(c("row", "col")) %\>% adorn_percentages("row") %\>% adorn_pct_formatting(digits = 1) %\>% adorn_ns() \# shows "45.2% (120)" — percentage with raw count in parens
+
 ```{r}
 library(janitor)
 
@@ -1263,8 +1228,6 @@ alex_doi_new_journal %>%
   adorn_pct_formatting(digits = 1) %>%
   adorn_ns()   # shows "45.2% (120)" — percentage with raw count in parens
 ```
-
-
 
 ```{r}
 # interactive graph
@@ -1297,19 +1260,13 @@ journal_year_counts <- alex_doi_new_journal %>%
   arrange(`Journal Title`, Year)
 ```
 
-
 Count only citations with ISSN
+
 ```{r}
 alex_doi_issn <- alex_doi_new_journal |> 
   filter(!is.na(primary_location.source.issn_l)) #12555 out of 16111 citations had issn's
 
 ```
-
-
-```{r}
-
-```
-
 
 ```{r}
 library(DT)
@@ -1344,3 +1301,587 @@ unmatched_journals <- alex_doi_new_journal %>%
   distinct(primary_location.source.display_name) 
 ```
 
+##### random add on to check some other code
+
+Claude.ai Sonnet 5.5 Medium check to verify subfield representation in original df on Oct. 26, 2026
+
+```{r}
+library(dplyr)
+
+# Count DOIs per subfield in your data
+my_counts <- alex_doi_new1 %>%
+  count(Subfield, name = "doi_count")
+
+# Reference list joined to your counts (all 252 subfields, with 0 where absent)
+subfield_coverage <- subfields_df %>%
+  left_join(my_counts, by = c("subfield_name" = "Subfield")) %>%
+  mutate(
+    doi_count   = coalesce(doi_count, 0L),
+    represented = doi_count > 0
+  )
+
+# Which subfields are represented / missing
+subfield_coverage %>% filter(represented)
+subfield_coverage %>% filter(!represented)
+
+# Quick summary
+sum(subfield_coverage$represented)   # number of subfields present
+```
+
+Please note there are 4 subfields which have more than one domains. The subfields have the same names but different Subfield_ids.
+
+```{r}
+# Check for subfields with more than one domain
+dupe_subfield <- alex_doi_new1 %>%
+  filter(!is.na(Subfield), Subfield != "", Domain != "") %>%
+  distinct(Domain, Subfield) %>%
+  count(Subfield) %>%
+  filter(n > 1)
+dupe_subfield
+nrow(dupe_subfield)
+```
+
+```{r}
+library(httr2)
+library(dplyr)
+library(purrr)
+library(tibble)
+
+
+`%||%` <- function(a, b) if (is.null(a)) b else a   # works on any R version
+
+get_openalex_subfields <- function(mailto = "jungmee.park@wichita.edu") {
+  all_results <- list()
+  page <- 1
+  
+  repeat {
+    resp <- request("https://api.openalex.org/subfields") %>%
+      req_url_query(per_page = 200, page = page, mailto = mailto) %>%
+      req_perform()
+    
+    results <- resp_body_json(resp, simplifyVector = FALSE)$results
+    if (length(results) == 0) break
+    
+    all_results <- c(all_results, results)
+    if (length(results) < 200) break
+    page <- page + 1
+  }
+  
+  all_results
+}
+
+subfields_raw <- get_openalex_subfields("jungmee.park@wichita.edu")
+length(subfields_raw)
+
+subfields_df <- map_dfr(subfields_raw, function(x) {
+  tibble(
+    subfield_id    = x$id %||% NA_character_,
+    subfield_name  = x$display_name %||% NA_character_,
+    field_id       = x$field$id %||% NA_character_,
+    field_name     = x$field$display_name %||% NA_character_,
+    domain_id      = x$domain$id %||% NA_character_,
+    domain_name    = x$domain$display_name %||% NA_character_,
+    works_count    = as.numeric(x$works_count %||% NA),
+    cited_by_count = as.numeric(x$cited_by_count %||% NA)
+  )
+})
+
+# Strip the "https://openalex.org/" prefix off the IDs so you're left with the
+# bare numeric/alpha IDs, matching the style you used earlier (e.g. "2718")
+subfields_df <- subfields_df %>%
+  mutate(
+    subfield_id = sub("https://openalex.org/subfields/", "", subfield_id),
+    field_id    = sub("https://openalex.org/fields/",    "", field_id),
+    domain_id   = sub("https://openalex.org/domains/",   "", domain_id)
+  ) %>%
+  arrange(domain_name, field_name, subfield_name)
+
+```
+
+
+
+# Countries Map by count of unique DOI's
+
+```{r}
+# countries_doi_count <- df_long  %>%
+#   group_by(country_name) %>%
+#   summarise(unique_items = n_distinct(doi_clean), .groups = 'drop')
+
+countries_doi_count <- df_long %>%
+  group_by(country_code, country_name) %>%
+  summarise(
+    unique_items = n_distinct(doi_clean),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    adm0_a3 = countrycode(
+      country_code,
+      origin = "iso2c",
+      destination = "iso3c"
+    )
+  )
+```
+
+Co-pilot prompt on 11/9/26 I have this code in R. df_long \<- alex_doi_new_wide %\>% filter(publication_date \>= DATE_MIN, publication_date \<= DATE_MAX) %\>% mutate(publication_year = as.integer(publication_year)) %\>% filter(!is.na(publication_year), publication_year \> 2015) %\>% select(publication_year, doi_clean, all_of(country_codes)) %\>% pivot_longer(cols = all_of(country_codes), names_to = "country_code", values_to = "value") %\>% filter(!is.na(value), value \> 0) %\>% left_join(country_dict_std, by = c("country_code" = "code")) %\>% mutate(country_name = coalesce(name, country_code)) %\>% select(publication_year, doi_clean, country_code, country_name, value)
+
+summary_full \<- df_long %\>% group_by(publication_year, country_code, country_name) %\>% summarise(count = n_distinct(doi_clean), .groups = "drop") %\>% group_by(publication_year) %\>% mutate(year_total = sum(count)) %\>% ungroup()
+
+all_countries \<- sort(unique(summary_full\$country_name)) countries_doi_count \<- df_long %\>% group_by(country_name) %\>% summarise(unique_items = n_distinct(doi_clean), .groups = 'drop') How do I turn countries_doi_count into a map image with the top 10 countries of countries_doi_count in R?
+
+#### co-pilot response
+
+```{r}
+library(dplyr)
+library(sf)
+library(ggplot2)
+library(rnaturalearth)
+library(ggrepel)
+
+# Get world polygons
+world <- ne_countries(scale = "medium", returnclass = "sf")
+
+# Join DOI counts to map data
+world_counts <- world %>%
+  left_join(countries_doi_count,
+            by = c("name" = "country_name"))
+
+countries_doi_count_code <- df_long %>%
+  group_by(country_code, country_name) %>%
+  summarise(unique_items = n_distinct(doi_clean), .groups = "drop")
+
+world_counts <- world %>%
+  left_join(countries_doi_count_code,
+            by = c("iso_a2" = "country_code"))
+# Top 10 countries
+top10 <- countries_doi_count %>%
+  arrange(desc(unique_items)) %>%
+  slice_head(n = 10)
+
+# Centroids for labels
+top10_labels <- world_counts %>%
+  filter(name %in% top10$country_name) %>%
+  st_centroid() %>%
+  cbind(st_coordinates(.)) %>%
+  select(name, unique_items, X, Y)
+
+# Plot
+ggplot(world_counts) +
+  geom_sf(aes(fill = unique_items), color = "grey80", size = 0.1) +
+  scale_fill_viridis_c(
+    option = "plasma",
+    na.value = "grey95",
+    name = "Unique DOIs"
+  ) +
+  geom_label_repel(
+    data = top10_labels,
+    aes(X, Y,
+        label = paste0(name, "\n", scales::comma(unique_items))),
+    size = 3,
+    min.segment.length = 0
+  ) +
+  labs(
+    title = "Country Distribution of Unique DOIs",
+    subtitle = "Top 10 countries labeled"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(),
+    axis.text = element_blank(),
+    axis.title = element_blank()
+  )
+
+# world_counts <- world %>%
+#   left_join(
+#     countries_doi_count,
+#     by = c("adm0_a3" = "adm0_a3")
+#   )
+# # DOI counts by country
+# countries_doi_count <- df_long %>%
+#   group_by(country_code, country_name) %>%
+#   summarise(
+#     unique_items = n_distinct(doi_clean),
+#     .groups = "drop"
+#   ) %>%
+#   mutate(
+#     adm0_a3 = countrycode(
+#       country_code,
+#       origin = "iso2c",
+#       destination = "iso3c"
+#     )
+#   )
+
+```
+
+```{r}
+sum(top10$unique_items)
+```
+
+```{r}
+library(ggrepel)
+
+label_data <- world_counts %>%
+  filter(!is.na(unique_items)) %>%
+  slice_max(unique_items, n = 10) %>%
+  st_point_on_surface() %>%
+  cbind(st_coordinates(.))
+
+p10 <-ggplot(world_counts) +
+  geom_sf(
+    aes(fill = unique_items),
+    color = "white",
+    linewidth = 0.1
+  ) +
+    geom_label_repel(
+    data = label_data,
+    aes(X, Y, label = paste0(name, "\n", scales::comma(unique_items))),
+    size = 3,
+    max.overlaps = Inf,
+    force = 10,
+    force_pull = 0.5,
+    box.padding = 0.4,
+    point.padding = 0.2,
+    min.segment.length = 0,
+    segment.size = 0.3,
+    label.size = 0.2,
+    seed = 42
+  ) +
+  # geom_label_repel(
+  #   data = label_data,
+  #   aes(
+  #     X,
+  #     Y,
+  #     label = paste0(
+  #       name,
+  #       "\n",
+  #       scales::comma(unique_items)
+  #     )
+  #   ),
+  #   size = 3, 
+  #   max.overlaps = Inf,
+  #   force = 5,
+  #   box.padding = 0.7,
+  #   point.padding = 0.5,
+  #   min.segment.length = 0
+  # ) +
+  scale_fill_viridis_c(
+    option = "plasma",
+    na.value = "grey90",
+    name = "Unique Citations"
+  ) +
+  labs(
+    title = "Unique Citations by Country",
+    subtitle = "Top 10 countries labeled"
+  ) +
+  theme_minimal() +
+  theme(
+  plot.title = element_text(size = 20, face = "bold"),
+  plot.subtitle = element_text(size = 18),
+      axis.title.x = element_blank(),
+    axis.title.y = element_blank(),
+  legend.title = element_text(size = 16),
+  legend.text = element_text(size = 14)
+)
+# ggplot(world_counts) +
+#   geom_sf(aes(fill = unique_items),
+#           color = "white",
+#           linewidth = 0.1) +
+#   geom_label_repel(
+#     data = label_data,
+#     aes(
+#       X, Y,
+#       label = paste0(name, "\n", scales::comma(unique_items))
+#     ),
+#     size = 3,
+#     box.padding = 0.5
+#   ) +
+#   scale_fill_viridis_c(
+#     option = "plasma",
+#     na.value = "grey90",
+#     name = "Unique DOIs"
+#   ) +
+#   labs(
+#     title = "Unique DOI Counts by Country",
+#     subtitle = "Top 10 countries labeled"
+#   ) +
+#   theme_minimal()
+p10
+```
+
+# check numbers
+
+```{r}
+sum(top10$unique_items)
+```
+
+# save png
+
+```{r}
+ggsave(
+  "visual_output/top10_doi_countries1.png",
+  width = 8,
+  height = 4,
+  dpi = 400
+)
+```
+
+
+```{r}
+
+```
+
+
+```{r}
+library(ggrepel)
+
+label_data <- world_counts %>%
+  filter(!is.na(unique_items)) %>%
+  slice_max(unique_items, n = 5) %>%
+  st_point_on_surface() %>%
+  cbind(st_coordinates(.))
+
+p5 <-ggplot(world_counts) +
+  geom_sf(
+    aes(fill = unique_items),
+    color = "white",
+    linewidth = 0.1
+  ) +
+  geom_label_repel(
+    data = label_data,
+    aes(
+      X,
+      Y,
+      label = paste0(
+        name,
+        "\n",
+        scales::comma(unique_items)
+      )
+    ),
+    size = 6, 
+    # max.overlaps = Inf,
+    force = 5,
+    box.padding = 0.7,
+    point.padding = 0.5,
+    min.segment.length = 0
+  ) +
+  scale_fill_viridis_c(
+    option = "plasma",
+    na.value = "grey90",
+    name = "Unique Citations"
+  ) +
+  labs(
+    title = "Unique Citations by Country",
+    subtitle = "Top 5 countries labeled"
+  ) +
+  theme_minimal() +theme(
+  plot.title = element_text(size = 20, face = "bold"),
+  plot.subtitle = element_text(size = 16),
+      axis.title.x = element_blank(),
+    axis.title.y = element_blank(),
+  legend.title = element_text(size = 14),
+  legend.text = element_text(size = 12)
+)
+
+p5
+```
+
+```{r}
+# ggsave(
+#   "visual_output/top5_doi_countries_size7.png",
+#   width = 12,
+#   height = 8,
+#   dpi = 300
+# )
+# 
+ggsave(
+  "visual_output/top5_doi_countries.png",
+  width = 8,
+  height = 4,
+  units = "in",
+  dpi = 300
+)
+```
+
+```{r}
+fractional <- df_long %>%
+  distinct(doi_clean, country_code, country_name) %>%
+  group_by(doi_clean) %>%
+  mutate(weight = 1 / n()) %>%
+  ungroup()
+
+country_fractional <- fractional %>%
+  group_by(country_name) %>%
+  summarise(
+    publications = sum(weight),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(publications))
+```
+
+
+```{r}
+df_fractional <- alex_doi_new_wide %>%
+  filter(
+    publication_date >= DATE_MIN,
+    publication_date <= DATE_MAX
+  ) %>%
+  select(doi_clean, all_of(country_codes)) %>%
+  pivot_longer(
+    cols = all_of(country_codes),
+    names_to = "country_code",
+    values_to = "value"
+  ) %>%
+  filter(!is.na(value), value > 0)
+```
+
+```{r}
+df_fractional <- df_fractional %>%
+  group_by(doi_clean) %>%
+  mutate(
+    n_countries = n_distinct(country_code),
+    weight = 1 / n_countries
+  ) %>%
+  ungroup()
+```
+
+```{r}
+country_fractional <- df_fractional %>%
+  group_by(country_code) %>%
+  summarise(
+    publications = sum(weight),
+    .groups = "drop"
+  )
+```
+
+```{r}
+df_fractional %>%
+  group_by(doi_clean) %>%
+  summarise(total_weight = sum(weight)) %>%
+  summarise(
+    min_weight = min(total_weight),
+    max_weight = max(total_weight),
+    mean_weight = mean(total_weight)
+  )
+```
+
+```{r}
+country_totals <- df_fractional %>%
+  group_by(country_code) %>%
+  summarise(frac_count = sum(weight))
+
+sum(country_totals$frac_count)
+```
+
+```{r}
+library(dplyr)
+library(tidyr)
+library(countrycode)
+
+country_fractional <- alex_doi_new_wide %>%
+  filter(publication_date >= DATE_MIN,
+         publication_date <= DATE_MAX) %>%
+  select(doi_clean, all_of(country_codes)) %>%
+  pivot_longer(
+    cols = all_of(country_codes),
+    names_to = "country_code",
+    values_to = "value"
+  ) %>%
+  filter(!is.na(value), value > 0) %>%
+  distinct(doi_clean, country_code) %>%
+  group_by(doi_clean) %>%
+  mutate(
+    n_countries = n_distinct(country_code),
+    weight = 1 / n_countries
+  ) %>%
+  ungroup() %>%
+  group_by(country_code) %>%
+  summarise(
+    publications = sum(weight),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    country_name = countrycode(
+      country_code,
+      origin = "iso2c",
+      destination = "country.name",
+      custom_match = c("XK" = "Kosovo")
+    ),
+    adm0_a3 = countrycode(
+      country_code,
+      origin = "iso2c",
+      destination = "iso3c",
+      custom_match = c("XK" = "XKX")
+    )
+  )
+```
+
+join to map
+```{r}
+world_counts_frac <- world %>%
+  left_join(
+    country_fractional,
+    by = c("adm0_a3" = "adm0_a3")
+  )
+```
+
+add fractional labels
+```{r}
+label_data_frac <- world_counts_frac %>%
+  filter(!is.na(publications)) %>%
+  slice_max(publications, n = 10) %>%
+  arrange(desc(publications)) %>%
+  mutate(rank = row_number()) %>%
+  st_point_on_surface() %>%
+  cbind(st_coordinates(.))
+```
+
+map
+```{r}
+p_frac <- ggplot(world_counts_frac) +
+  geom_sf(
+    aes(fill = publications),
+    color = "white",
+    linewidth = 0.1
+  ) +
+  geom_label_repel(
+    data = label_data_frac,
+    aes(
+      X,
+      Y,
+      label = paste0(
+        country_name,
+        ": ",
+        round(publications)
+      )
+    ),
+    size = 5,
+    max.overlaps = Inf,
+    force = 10,
+    box.padding = 0.8
+  ) +
+  scale_fill_viridis_c(
+    option = "plasma",
+    na.value = "grey90",
+    name = "Fractional\nPublications"
+  ) +
+  labs(
+    title = "Fractional Publication Contributions by Country",
+    subtitle = "Top 10 countries labeled"
+  ) +
+  theme_void() +
+  theme(
+    plot.title = element_text(face = "bold", size = 18),
+    plot.subtitle = element_text(size = 14)
+  )
+p_frac
+```
+
+```{r}
+ggsave(
+  "visual_output/fractional_country_map.png",
+  p_frac,
+  width = 15,
+  height = 7,
+  dpi = 300,
+  bg = "white"
+)
+```
